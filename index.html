@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Phonics Blending — MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-bg" aria-hidden="true"></div>
+
+    <header class="app-header">
+      <div class="app-header__inner">
+        <p class="app-title">Phonics Blending</p>
+        <p id="phase-label" class="phase-label" role="status"></p>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+      <!-- Intro -->
+      <section
+        id="screen-intro"
+        class="panel panel--intro"
+        aria-labelledby="intro-heading"
+      >
+        <h1 id="intro-heading" class="panel__title">Build words sound by sound</h1>
+        <p class="panel__lead">
+          This MVP uses your browser’s speech for sounds. You’ll go through
+          <strong>I Do</strong> (watch), <strong>We Do</strong> (try), then
+          <strong>You Do</strong> (pick the matching sound). Timing and drag are built for
+          instruction.
+        </p>
+        <ul class="bullet-list">
+          <li>Tap dots to hear each sound (We Do).</li>
+          <li>Drag across the track to blend smoothly.</li>
+          <li>The last letter appears as you drag through the word.</li>
+        </ul>
+        <button type="button" class="btn btn--primary" id="btn-start">
+          Start session
+        </button>
+      </section>
+
+      <!-- I Do -->
+      <section
+        id="screen-i-do"
+        class="panel"
+        hidden
+        aria-labelledby="i-do-heading"
+      >
+        <h2 id="i-do-heading" class="visually-hidden">I Do</h2>
+        <p id="word-hint" class="word-hint">Listen to each sound, then watch the blend.</p>
+        <div id="blend-strip" class="blend-strip">
+          <div class="blend-letters" aria-hidden="false">
+            <span class="blend-letter">·</span>
+            <span class="blend-letter">·</span>
+            <span class="blend-letter">·</span>
+          </div>
+          <div
+            id="blend-track"
+            class="blend-track"
+            role="slider"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-label="Drag across to blend sounds"
+            tabindex="0"
+          >
+            <div class="blend-track__rail"></div>
+            <div id="drag-fill" class="blend-track__fill"></div>
+            <div class="blend-dots">
+              <button type="button" class="blend-dot" data-index="0" tabindex="-1"></button>
+              <button type="button" class="blend-dot" data-index="1" tabindex="-1"></button>
+              <button type="button" class="blend-dot" data-index="2" tabindex="-1"></button>
+            </div>
+            <div id="drag-knob" class="blend-track__knob"></div>
+          </div>
+        </div>
+        <p id="i-do-status" class="status-line" role="status"></p>
+        <button type="button" class="btn btn--secondary btn-next-word" hidden>
+          Next word
+        </button>
+      </section>
+
+      <!-- We Do -->
+      <section
+        id="screen-we-do"
+        class="panel"
+        hidden
+        aria-labelledby="we-do-heading"
+      >
+        <h2 id="we-do-heading" class="visually-hidden">We Do</h2>
+        <p class="word-hint">Tap each dot for a sound. Drag across to blend.</p>
+        <div id="blend-strip-we" class="blend-strip">
+          <div class="blend-letters">
+            <span class="blend-letter">·</span>
+            <span class="blend-letter">·</span>
+            <span class="blend-letter">·</span>
+          </div>
+          <div
+            id="blend-track-we"
+            class="blend-track"
+            role="slider"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-label="Drag across to blend sounds"
+            tabindex="0"
+          >
+            <div class="blend-track__rail"></div>
+            <div id="drag-fill-we" class="blend-track__fill"></div>
+            <div class="blend-dots">
+              <button type="button" class="blend-dot" data-index="0" tabindex="-1"></button>
+              <button type="button" class="blend-dot" data-index="1" tabindex="-1"></button>
+              <button type="button" class="blend-dot" data-index="2" tabindex="-1"></button>
+            </div>
+            <div id="drag-knob-we" class="blend-track__knob"></div>
+          </div>
+        </div>
+        <p id="we-do-status" class="status-line" role="status"></p>
+        <button type="button" class="btn btn--secondary btn-next-word" hidden>
+          Next word
+        </button>
+      </section>
+
+      <!-- You Do -->
+      <section
+        id="screen-you-do"
+        class="panel panel--you"
+        hidden
+        aria-labelledby="you-do-heading"
+      >
+        <h2 id="you-do-heading" class="panel__title panel__title--small">You Do</h2>
+        <p class="you-instructions">
+          Read this word. Listen to each option. Pick the sound that
+          <strong>matches this word</strong>. Your first choice is recorded.
+        </p>
+        <div id="you-do-target" class="you-target" aria-live="polite">—</div>
+        <div id="you-do-choices" class="you-choices"></div>
+      </section>
+
+      <!-- Summary -->
+      <section
+        id="screen-summary"
+        class="panel panel--summary"
+        hidden
+        aria-labelledby="summary-heading"
+      >
+        <h2 id="summary-heading" class="panel__title">Session summary</h2>
+        <div id="summary-body" class="summary-body"></div>
+        <div class="summary-actions">
+          <button type="button" class="btn btn--secondary" id="btn-export">
+            Download JSON (demo)
+          </button>
+          <button type="button" class="btn btn--primary" id="btn-new-session">
+            New session
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>MVP — speech uses the browser. Replace with recorded audio for production timing.</p>
+    </footer>
+
+    <script src="js/words.js"></script>
+    <script src="js/speech.js"></script>
+    <script src="js/tracking.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
